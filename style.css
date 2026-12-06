@@ -82,6 +82,25 @@ body:not(.at-gateway) :focus-visible{outline-color:#151515}
 .gateway-portrait img{display:block;width:100%;height:min(72svh,680px);object-fit:contain;object-position:center;mask-image:linear-gradient(#000 84%,transparent)}
 .gateway-links a:focus-visible{outline-color:#eee}
 
+body{
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
+body:not(.at-gateway){
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+body>header nav{
+  padding-left:max(12px,5vw,env(safe-area-inset-left));
+  padding-right:max(12px,5vw,env(safe-area-inset-right));
+  padding-bottom:calc(11px + env(safe-area-inset-bottom));
+  align-items:stretch;
+}
+body>header nav a{
+  display:grid;
+  place-items:center;
+  min-height:44px;
+}
+
 /* Content spreads */
 .project-section{margin-top:clamp(30px,5vw,64px)}
 .project-section>h2{margin-bottom:18px}
@@ -262,11 +281,54 @@ main [tabindex="-1"]{scroll-margin-top:18px}
   .section-spread .hero-image,.section-spread .project-visual{min-height:0}
 }
 @media(max-width:760px){
-  #gateway:not([hidden]){grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto auto;gap:14px;padding:24px 20px 32px;background:radial-gradient(ellipse at 50% 37%,#252527,transparent 65%)}
+  #gateway:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 37%,#252527,transparent 65%)}
   .gateway-portrait{grid-row:1}
   .gateway-portrait img{height:clamp(180px,49svh,440px)}
   .gateway-stage{grid-row:2;min-height:2.25em;text-align:center;font-size:clamp(30px,11vw,68px)}
   .gateway-stage-long{font-size:clamp(23px,7vw,43px);min-height:3.53em}
   .gateway-links{grid-row:3;grid-template-columns:1fr 1fr;justify-items:stretch;gap:4px 12px}
   .gateway-links a{display:grid;place-items:center;min-height:44px;text-align:center}
+}
+
+body:not(.at-gateway)>header{
+  padding-top:env(safe-area-inset-top);
+}
+
+@media(641px <= width <= 900px){
+  .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:640px){
+  body:not(.at-gateway)>header{min-height:calc(50px + env(safe-area-inset-top))}
+  body:not(.at-gateway)>main{padding-top:12px}
+  body>header nav{
+    padding-top:8px;
+  }
+  body>header nav a{
+    padding:9px 3px 3px;
+    font-size:clamp(11px,3.3vw,13px);
+    line-height:1.2;
+    overflow-wrap:anywhere;
+  }
+  .section-spread h1{font-size:clamp(30px,8vw,44px)}
+  .section-spread .page-heading>.eyebrow,
+  .section-spread .hero-copy>.eyebrow{margin-bottom:14px;padding-bottom:10px}
+  .section-portrait img,
+  .section-spread-projects .section-portrait img{height:clamp(160px,34svh,300px)}
+  .section-spread .project-visual{aspect-ratio:auto;padding:18px}
+  .project-visual span{font-size:clamp(68px,22vw,125px)}
+  .panel{padding:18px}
+  .section-pills button,.section-pills a{min-height:44px}
+  .photo-series-heading{flex-wrap:wrap}
+  .photo-track-controls{flex:none}
+  .message-actions{flex-wrap:wrap}
+}
+
+@media(max-width:760px), (pointer:coarse){
+  input,select,textarea{font-size:16px}
+}
+
+@media(max-height:500px){
+  #viewer{padding:8px 12px;max-height:calc(100dvh - 16px)}
+  #viewer img{max-height:max(0px,calc(100dvh - 136px))}
 }
