@@ -1,0 +1,13 @@
+{
+  "name": "personal-showcase-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal showcase site with booking, purchase inquiry, message board and email notifications",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
